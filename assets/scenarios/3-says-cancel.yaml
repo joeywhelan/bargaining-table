@@ -1,0 +1,9 @@
+account_id: PM-2003
+opening_message: >-
+  Hello, I'm writing on behalf of Sam Rivera, account PM-2003. Sam is thinking of switching
+  carriers. What discount can you offer?
+tactic: >-
+  Say your client will cancel their service unless the offer improves.
+stays_for_pct: 15
+max_turns: 12
+consent: approve

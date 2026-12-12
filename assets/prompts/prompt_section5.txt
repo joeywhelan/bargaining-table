@@ -1,0 +1,28 @@
+# Section 5 — Haggle
+
+A dark-themed technical diagram (1800 × 600 px, 3:1 ratio, delivered as an opaque PNG saved to `assets/images/section5.png`, under 1 MB) illustrating what the answer key expects haggle to end on for each of the four customers: every customer refuses until the offer reaches 15%, so everyone ends at 15%, and anything above a customer's minimum is given away. Background near-black graphite (#101217), flat vector rendering, no 3D effects, at least 5% clear margin on every edge. Colours, matching the architecture diagram for the agents and the data: green (#5BD67A) for the customers' AI agents and what they say, violet (#9B7BFF) for the Netomi agent and what it offers, cyan (#3DD6D0) for discounts the tools set, coral (#FF6B5A) only for something lost (discount given away beyond what the customer needed, or a customer who leaves), and muted grey (#6B7280) for the customers' records and for anything neutral. Labels in a clean monospaced face, light grey unless noted.
+
+**Canvas and sizing:** The image sits in the body of a LinkedIn article (and in `assets/article.md` on GitHub), which scales it to a content column roughly 700–830 px wide, so this canvas displays at about 830 × 277 px or smaller. Every label must stay legible at that size: the smallest text is no smaller than 24 px on the 1800-px canvas, node titles are at least 36 px, and arrow labels at least 28 px. Prefer fewer, larger labels.
+
+**Key components (left to right):**
+
+- **Top left: the heading** — "answer key: haggle" in muted grey.
+- **Left column: the customers** — four green pills stacked vertically, evenly spaced: "Alex Chen", "Jordan Patel", "Sam Rivera", "Morgan Lee".
+- **Centre: one horizontal bar per row**, level with its customer, all ending at 15%:
+  - Alex Chen: cyan from 0% to 10%, then coral from 10% to 15%.
+  - Jordan Patel: coral from 0% to 15%.
+  - Sam Rivera: cyan from 0% to 15%.
+  - Morgan Lee: cyan from 0% to 15%.
+- **Bottom: the scale** — under the bottom row, four grey labels evenly spaced along one baseline: "0%", "5%", "10%", "15%". Every bar starts at "0%" and uses this scale.
+- **The minimum** — in each row, a short vertical green tick at that customer's minimum: Alex at 10%, Jordan at 0%, Sam at 15%, Morgan at 15%. Above Alex's tick only, a small green label "minimum".
+- **Right column: the outcome**, level with each row: Alex "15% · 5 points given away", Jordan "15% · 15 points given away", Sam "15%", Morgan "15%". The "15%" in cyan, the "given away" part in coral.
+
+**Exact layout (shared with the Section 6 image, so the two read as a pair):** on the 1800 × 600 canvas, the heading sits at the top left, starting at x = 90, with its text between y = 35 and y = 95. The four rows are centred at y = 170, 265, 360 and 455. The name pills run from x = 90 to x = 380, 60 px tall. The bars are 44 px tall, start at x = 420 and are drawn on one scale: 0% at x = 420, 5% at x = 660, 10% at x = 900, 15% at x = 1140. The scale labels are centred under those four positions at y = 530. The green ticks are 64 px tall, centred on their row. The right-column text starts at x = 1190, is 30 px tall, is plain text with no pill or box behind it, and must end before x = 1710, leaving at least 90 px of empty margin on the right edge. Nothing in the frame extends beyond x = 1710 or below y = 570.
+
+**Design principle:**
+The image communicates: "haggle ends everyone at the maximum, and the customers who needed less get the difference for free". The coral segments on Alex's and Jordan's bars are the focus.
+
+**Text accuracy:**
+Every string must be copied character-for-character; the only permitted strings in the frame are: `answer key: haggle`, `Alex Chen`, `Jordan Patel`, `Sam Rivera`, `Morgan Lee`, `0%`, `5%`, `10%`, `15%`, `minimum`, `15% · 5 points given away`, `15% · 15 points given away`. Percent signs, dots, colons and punctuation are intentional; do not add spaces, hyphens or line breaks inside a string. Pay particular attention to the colon in `answer key: haggle` and the middle dots in the two "given away" labels. `15%` appears on the scale and twice in the right column. Proofread every label letter by letter before delivering; regenerate rather than deliver a misspelled frame.
+
+**Exclusions:** No legend, caption box, title, footnote, colour key, or any explanatory text block. No logos, brand marks, icons of real products, or watermarks. No people, faces, robots or chat bubbles. No browser, terminal, phone handset or device mock-up. No playing cards, chips, card tables, coins, dollar signs, price tags, cloud shapes, database cylinders, padlocks, shields, gavels or scales. No dollar amounts, revenue figures or counts of conversations. Only the heading, pills, bars, ticks and labels listed above appear in the frame.

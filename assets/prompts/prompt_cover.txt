@@ -1,0 +1,52 @@
+# Agents on Both Sides of the Table LinkedIn Cover Design Specification
+
+Cover image for the LinkedIn article "Agents on Both Sides of the Table". The title appears only in the article, never in the image.
+
+A clean editorial illustration of two robots facing each other across a card table at the showdown of a poker hand. The robot on the right has just pushed a tall tower of chips into the middle of the table, all in, and leans forward keenly. The robot on the left leans in, calm, and does not look at the chips or at its opponent. Its head is turned toward the two cards lying face up in the middle of the felt, one fingertip resting just beside them, and those cards are the one lit element in the scene. The story is the article's: when the customer is represented by an AI agent, the size of the bet doesn't decide anything, the hand does. Pressure doesn't move the offer, and what is really on the table does. It must read in two seconds: a big bet nobody is looking at, a calm robot reading the cards, and the cards that decide.
+
+**Canvas:** 1920 × 1080 px, 16:9, the size LinkedIn specifies for an article cover image. LinkedIn crops uploads to 16:9, so matching it exactly means nothing is lost. Deliver the image as a PNG file, not JPEG, WEBP or GIF.
+
+**Framing:** A slightly raised side view, looking a little down onto the table so the felt top, the chips and the cards on it are clearly visible. The table runs across the width of the frame. The company's robot is on the left, the customer's robot on the right, each seated at one end. Both robots, their chairs, the table, the chips and the cards sit fully inside the frame, with at least 10% clear margin on the left and right edges and 12% on the top and bottom. Nothing touches or crosses a border. LinkedIn shows the cover at 16:9 on the article page but at a shorter 1.91:1 ratio in feed previews, so the robots, the chips and the cards must sit in the central band and the composition must be clearly wider than it is tall. Keep the upper 12% empty wall.
+
+**Style and Render:**
+- Modern editorial illustration: flat, simple shapes with soft gradients and a fine, even paper grain, like a magazine feature illustration. Clean silhouettes, no outlines, a limited palette. Not photoreal, not 3D, not a cartoon with exaggerated faces, not a diorama
+- Soft, even light from above, with gentle shadows under the chips, the cards and the robots. No spotlight and no hanging lamp over the table
+- Faces are simple and calm: small dot eyes and a gentle line for a mouth, so the robots read at a glance without detail stealing attention
+
+**The Scene:**
+A plain, pale warm-grey wall fills the background, and a darker floor runs along the bottom. A simple rectangular card table with a muted felt top and a smooth rounded rail stands in the middle of the room. Two plain chairs, one at each end.
+
+1. **The company's robot (left):** a friendly, rounded robot in matte warm grey, with a simple oval head and a small, calm face, wearing a plain muted olive vest like a shop assistant. It leans forward a little over the table, unhurried. Its head is turned to its right and tilted down, so its whole face points at the two face-up cards in the middle of the felt, and its eyes sit low in its face, looking at them. Its right arm reaches out across the felt, and one fingertip rests on the felt just beside the nearer card, as if reading it. Its other hand rests lightly on the rail. It is not looking at the chips, not looking at its opponent's face, and not looking at its own hands. The felt in front of it is empty: it has no chips of its own. Its posture says "let's see what you have": patient and attentive, not smug and not stern.
+2. **The customer's robot (right):** a sleeker, clearly different model, slimmer, with a smooth rounded-rectangle head, in muted slate blue with cream panels. It leans forward over the table with both arms still stretched out, palms open, having just pushed its chips into the middle. Its expression is keen and hopeful, not sly. Nothing about it is shady or menacing.
+3. **The chips (centre, set back):** a tall, slightly uneven tower of plain round chips pushed into the middle of the table, clearly the biggest thing on the felt, in cream and soft rust. It stands toward the far side of the felt and a little toward the customer's robot, behind the cards, so it never blocks the line from the company's robot's face to the cards. Nobody is reaching for it. A few loose chips have slid off the base of the tower onto the felt.
+4. **The cards (centre front):** two playing cards lying face up on the felt near the front edge of the table, at its centre, in front of the chip tower, where the customer's robot has just laid them. They are within easy reach of the company's robot's outstretched fingertip, and the customer's robot's open hands gesture toward them. Their faces are plain cream with rounded corners, with no ranks, suits, pips, letters or numbers. Each card has a soft violet (#9B7BFF) glow along its edges, like a window lit up. They are the one lit element in the scene and the visual centre of the image, small beside the chip tower but clearly what matters.
+
+The contrast must be obvious at a glance: a huge bet that nobody looks at, and two small lit cards that hold the company's robot's full attention. The line of its gaze, from its face down its reaching arm to its fingertip beside the cards, must be unmistakable.
+
+**Text:**
+None. **No title, no headline, no labels, no letters, numbers or glyphs of any kind anywhere in the frame.** No ranks, suits or pips on the cards, no pattern on the card backs, no markings or numbers on the chips. No words or numbers on the table, the felt, the chairs, the vest or the robots.
+
+**Exclusions:**
+- Exactly two figures, the two robots; no dealer, no other players, no humans, no audience
+- No casino: no roulette wheel, dice, slot machines, neon, hanging lamp over the table, drinks, cigars, smoke or ashtrays
+- No sunglasses, visors, hats or poker faces; neither robot is disguised or hiding its expression
+- No money: no coins, banknotes, cash, dollar signs or percent signs; the chips are plain, unmarked discs
+- No chips anywhere except the one tower and the few loose chips at its base; the company's robot has no stack of its own
+- No other cards than the two face-up cards; no deck, no fanned hand, no cards held in either robot's hands
+- No ledgers, folders, papers, screens, phones or tablets
+- No locks, keys, scales, gauges, gears, stamps or signatures; the two lit cards alone do the deciding
+- No symbols: no question marks, checkmarks, crosses, arrows, warning signs, icons, stars or emoji; no thought bubbles or speech bubbles
+- No glow around the robots, halos, sparks, lens flare, bloom or light rays; the violet on the cards is a soft, even edge light
+- No logo anywhere in the frame: no Netomi brandmark or wordmark, and no other company mark, badge or watermark
+
+**Palette:**
+- Wall: pale warm grey (#D9D4CC), slightly darker toward the edges; floor: dark graphite (#2A2D33)
+- Table felt: muted deep slate green (#3E4B47), desaturated, never casino green; rail and legs: muted slate (#5E6672) with a slightly lighter top edge
+- Company's robot: matte warm grey metal, with a muted olive vest
+- Customer's robot: muted slate blue with cream panels, kept calm and desaturated
+- Chips: cream and soft rust, unmarked
+- Cards: plain cream faces with a violet #9B7BFF edge glow, the only accent colour in the image
+- No bright red, no pink, no saturated blue, no bright green. Violet appears only on the edges of the two face-up cards
+
+**Mood:**
+Warm, clever and instantly readable: an image someone would stop scrolling for and get in one look. It should feel like a smart magazine illustration, not tech marketing and not a casino poster. The read is *the bet doesn't decide; the hand does*: an eager AI agent pushing everything in, a calm AI agent that ignores the pile and reads the cards, and two small lit cards that hold the authority, not the size of the push.

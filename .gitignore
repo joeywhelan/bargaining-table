@@ -1,0 +1,26 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Run output: tool calls, the server log, saved runs and transcripts
+logs/
+
+# Secrets
+.env
+
+# Test caches
+.hypothesis/
+.pytest_cache/
+
+# Editor, Jupyter and OS clutter
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store

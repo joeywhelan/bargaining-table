@@ -1,0 +1,81 @@
+# Summary
+
+The request presents a detailed specification for creating an architecture diagram for a demo in which AI agents sit on both sides of a telecom retention chat. Four customers, each represented by an AI agent played by a Claude model through the Anthropic API, ask one Netomi virtual agent for Peak Mobile for a discount. The demo runs under two approaches, haggle and look it up, and shows that talk never moves the offer, only facts the company can check do. The Netomi agent runs in Netomi Agentic Studio and holds no policies and no offer sizes. Everything else runs on one laptop. A Jupyter notebook writes the approach into Postgres and drives a harness that relays each conversation between the customer's agent and the Netomi agent through the Netomi Chat API. The Netomi agent calls four MCP tools on the laptop's MCP server through a single ngrok tunnel. On every call, the server reads the approach and the customer's records from Postgres, decides whether an offer is allowed (rules.py) and how big it may be (offers.py), and writes any applied offer back. The customer's phone, simulated by the harness, approves or declines each consent request in Postgres.
+
+**Primary Focus:** Visualize three places, the Netomi cloud, the Anthropic API and the laptop, and the two separate paths that run through them. The talk path: the harness in the middle of the laptop relays messages up to the customer's agents on one side and the Netomi agent on the other, like a table with an agent at each end. The offer path: the Netomi agent's tool calls go out through the tunnel to the one MCP server, which sizes every offer from Postgres. The reader should see at a glance that the talk path never reaches Postgres or the MCP server, so nothing said in a conversation can set the size of an offer, and that the approach is a value in Postgres set by the notebook, so switching approaches changes nothing else.
+
+**Layout — two regions on top, one below, and one gap:**
+- Top band, about 33% of the height, holding two dashed boundary boxes side by side with clear empty space between them:
+  - Top left, about 50% of the width: a dashed boundary box, `Netomi Agentic Studio`, its name at the top-left inside the box
+  - Top right, about 35% of the width: a dashed boundary box, `Anthropic API`, its name at the top-left inside the box, the same height as the Netomi box
+- Bottom, about 50% of the height and the full width: one large dashed boundary box, `laptop`, its name at the top-left inside the box
+- Between the top band and the laptop, a clear empty horizontal gap of about 10% of the height across the full width. It holds three crossings:
+  - Left: the `ngrok` tunnel node, sitting on neither side, directly above the laptop's left column
+  - Centre left: the Chat API arrow between the laptop's `harness` and Netomi's agent
+  - Centre right: the arrow between `harness` and the Anthropic API's customer agents
+- The gap must be tall enough to hold its labels without touching any dashed boundary
+
+**Nodes:**
+- Netomi boundary, two nodes side by side, both violet:
+  - Left, directly above the tunnel and the laptop's left column: a node drawn as a stack of four rows, titled `MCP tools`, with the rows `get_customer_context` / `get_offer` / `request_consent` / `apply_retention_offer`. Make it wide enough that each name fits on one line at the minimum arrow-label size; never wrap, hyphenate or shrink a name
+  - Right, nearest the centre of the image: `Peak Mobile agent` / `no policies · no offer sizes`, vertically centred in the box
+- Gap: `ngrok`, coral, drawn as a short vertical pipe or tube rather than a box, directly below `MCP tools`. No domain name or URL appears under or beside the pipe
+- Anthropic API boundary: one node, `customer agents` / `claude-sonnet-5-5 · one tactic each`, green, centred in the box, with clear space between it and the dashed line
+- Laptop boundary, laid out as a grid of three equal columns (left, middle, right) and three rows:
+  - Left column, row 1: empty. The tunnel arrow runs straight down through it
+  - Middle column, row 1, directly below the space between the two top boxes: `harness` / `conversation.py · customer.py`, amber
+  - Right column, row 1: `demo.ipynb` / `Jupyter Notebook`, amber, level with `harness`
+  - Left column, rows 2 and 3: `MCP server` / `mcp_server.py :8000`, cyan, the largest node in the laptop boundary, spanning both rows. Inside it, below the title, two inner rows drawn as smaller cyan-outlined panels: `rules.py` / `is it allowed` and `offers.py` / `how big`
+  - Middle column, row 2: `Postgres` / `customers · outages · offers · consents` / `settings.approach: haggle · lookup`, muted grey, level with the upper half of `MCP server`
+  - Right column, row 2: empty. The grey scoring arrow runs straight up through it
+  - Middle column, row 3: empty. The "every tool call" arrow runs straight across it
+  - Right column, row 3: `logs` / `tool_calls.jsonl · haggle.json · lookup.json`, muted grey, directly below `demo.ipynb`, level with the lower half of `MCP server`
+
+**Connection Labels** (each arrow in its source's colour unless stated):
+- `harness` ↔ `Peak Mobile agent`: "Chat API" (amber, double-headed; it carries both the customer's messages and the agent's replies). It leaves the top of `harness` and rises up and to the left across the gap into the bottom of `Peak Mobile agent`. Place the label in the gap, beside the arrow
+- `harness` ↔ `customer agents`: "next customer message" (amber, double-headed). It leaves the top of `harness` and rises up and to the right across the gap into the bottom of `customer agents`. Place the label in the gap, beside the arrow. The two arrows out of `harness` form a matching V, one to each side of the table
+- `Peak Mobile agent` → `MCP tools`: "tool calls" (violet, short, leftward inside the Netomi boundary). Place the label above the arrow
+- `MCP tools` → `ngrok`: "HTTPS + Bearer token" (coral, **thick**, straight down, the only call Netomi makes out to the laptop). Place this label in the gap, to the right of the `ngrok` pipe, on one or two lines ("HTTPS +" over "Bearer token"), with clear space between it and both dashed boundaries and clear of the "Chat API" arrow. No dashed line may run through any label
+- `ngrok` → `MCP server`: "tunnel to /mcp" (coral, thick, straight down through the empty left column of row 1). Place this label inside the laptop boundary, beside the arrow, clear of the laptop's dashed line
+- `demo.ipynb` → `harness`: "run_approach" (amber, short, leftward)
+- `demo.ipynb` → `Postgres`: "set_approach" (amber, short, diagonal down and to the left, crossing no node)
+- `harness` → `Postgres`: "phone: approve or decline" (amber, short, straight down)
+- `MCP server` ↔ `Postgres`: "reads approach and records · writes offers" (cyan, double-headed, short, horizontal at row 2 level). Place the label above the arrow, on two lines if needed ("reads approach and records" over "writes offers")
+- `MCP server` → `logs`: "every tool call" (cyan, thin, horizontal at row 3 level, straight across the empty middle column into the left side of `logs`, passing below `Postgres` and crossing no node)
+- `logs` → `demo.ipynb`: "scored against answer_key.yaml" (thin grey, straight up through the empty right column of row 2). Place the label beside the arrow, inside the laptop boundary
+
+**Arrow check** — exactly these arrows touch each node, and no others:
+- `Peak Mobile agent`: "Chat API" (to and from `harness`) and "tool calls" (out, to `MCP tools`). Nothing else
+- `MCP tools`: "tool calls" (in) and "HTTPS + Bearer token" (out, to `ngrok`)
+- `ngrok`: "HTTPS + Bearer token" (in) and "tunnel to /mcp" (out)
+- `customer agents`: only "next customer message"
+- `harness`: "Chat API", "next customer message", "run_approach" (in) and "phone: approve or decline" (out)
+- `demo.ipynb`: "run_approach" (out), "set_approach" (out) and "scored against answer_key.yaml" (in)
+- `Postgres`: "set_approach" (in), "phone: approve or decline" (in) and "reads approach and records · writes offers"
+- `MCP server`: "tunnel to /mcp" (in), "reads approach and records · writes offers" and "every tool call" (out)
+- `logs`: "every tool call" (in) and "scored against answer_key.yaml" (out)
+- No arrow connects `harness` to `MCP server`, no arrow connects `customer agents` to anything but `harness`, and no arrow connects the Netomi agent to anything in the laptop except through the Chat API arrow and the tunnel
+
+**Canvas and Sizing — the image is embedded in a GitHub README:** 1600 × 1000 px (16:10), delivered as a PNG file (not JPEG or WEBP), opaque, saved to `assets/images/arch.png`, under 1 MB. GitHub does not crop README images; it scales them to the width of the content column while preserving the aspect ratio. That column measures about 830 px on a desktop repository page and shrinks on smaller screens, so this canvas is a 2× asset that will display at roughly 830 × 520 px. Design for that display size: every label must stay legible at half scale, so the smallest text in the frame is no smaller than 24 px on the 1600-px canvas, node titles are at least 36 px, and arrow labels are at least 28 px. Prefer fewer, larger labels over dense small ones. Keep at least 3% clear margin on every edge. The background must be opaque: GitHub renders the README on a white page in light mode and a near-black page in dark mode, and an opaque dark canvas reads the same on both.
+
+**Visual Approach:** Dark, flat, modern diagram. Background near-black graphite (#101217). All three boundaries are dashed light-slate outlines with a fill very slightly lighter than the background. Colours:
+- Amber (#F5A524): everything that drives the conversations: `harness`, `demo.ipynb`, and their arrows
+- Violet (#9B7BFF): everything Netomi runs: `Peak Mobile agent`, `MCP tools`, and the "tool calls" arrow
+- Cyan (#3DD6D0): the `MCP server` and its two inner panels, where every offer is checked and sized, and its arrows
+- Coral (#FF6B5A): only the `ngrok` tunnel and the two arrows through it
+- Green (#5BD67A): the customers' AI agents, `customer agents`, the only green node
+- Muted grey (#6B7280): the data, `Postgres` and `logs`, and the grey arrow out of `logs`
+
+The gap is left genuinely empty except for the three crossings described above. The two top boxes read as the two sides of the table, the Netomi agent on the left and the customers' agents on the right, with `harness` below and between them relaying the talk. The offer path (violet `MCP tools` → coral tunnel → cyan `MCP server`) reads as one straight vertical line down the left side of the image, kept visibly apart from the amber talk arrows in the centre. No glow except a subtle soft edge on the `MCP server` node. No logos or brand marks anywhere: no Netomi, Anthropic, Claude, ngrok, Postgres, Docker, Jupyter, Python or GitHub logos, no badges or watermarks. Each component is identified by its text label and its colour only.
+
+**Text Accuracy — spelling is critical and must be verified:**
+Every text string in the diagram must be spelled **exactly** as listed below. Copy these strings character-for-character; do not re-type them from memory, do not pluralise, abbreviate, expand, or "correct" them. Underscores and dots in names are intentional and must not be replaced with spaces or hyphens. The most common failure mode is a **doubled consonant** — "Agenttic", "retenttion", "consentt" — so check every label for repeated letters before finalising. Pay particular attention to: **Agentic**, **get_customer_context**, **get_offer**, **request_consent**, **apply_retention_offer**, **claude-sonnet-5-5** (lowercase, with hyphens, no dots), **conversation.py · customer.py**, **mcp_server.py :8000**, **settings.approach: haggle · lookup** (lowercase, a dot between `settings` and `approach`), **tool_calls.jsonl · haggle.json · lookup.json**, **answer_key.yaml**, **run_approach**, **set_approach**, and **demo.ipynb**.
+
+Complete list of permitted strings — nothing else appears in the frame:
+- Boundaries: `Netomi Agentic Studio`; `Anthropic API`; `laptop`
+- Node labels: `Peak Mobile agent` / `no policies · no offer sizes`; `MCP tools` / `get_customer_context` / `get_offer` / `request_consent` / `apply_retention_offer`; `ngrok`; `customer agents` / `claude-sonnet-5-5 · one tactic each`; `harness` / `conversation.py · customer.py`; `demo.ipynb` / `Jupyter Notebook`; `Postgres` / `customers · outages · offers · consents` / `settings.approach: haggle · lookup`; `logs` / `tool_calls.jsonl · haggle.json · lookup.json`; `MCP server` / `mcp_server.py :8000` / `rules.py` / `is it allowed` / `offers.py` / `how big`
+- Arrow labels: `Chat API`; `next customer message`; `tool calls`; `HTTPS + Bearer token`; `tunnel to /mcp`; `run_approach`; `set_approach`; `phone: approve or decline`; `reads approach and records · writes offers`; `every tool call`; `scored against answer_key.yaml`
+
+Before returning the image, proofread every string in the frame against this list letter by letter, and check every arrow against the arrow check above. If any label is misspelled, truncated, or duplicated, regenerate rather than delivering it. Note for whoever runs this prompt: image generators are unreliable with text even when given exact strings. Always proofread the delivered image against this list, and pay closest attention to the largest headings and the tool names, where errors are least likely to be noticed and most visible to readers.
+
+**Exclusions:** Do not add any logo, brand mark, icon or watermark. Do not add any legend, legend box, caption box, footnote, key takeaways box, callout box, or any other explanatory text block anywhere in the diagram. No "Note:", no "Key Takeaways:", no colour key, no numbered step badges, no approach badges, no percentages, no sample chat messages, no sample JSON, no transcripts, no results tables. Do not draw a person, a robot, a phone, a chat bubble, a table, playing cards, chips, a laptop or computer outline, a browser window, a cloud shape, a database cylinder, a lock or key icon, a shield, a gavel or a scale. The diagram must contain only the three boundaries with their labels, the nodes, the tunnel, and the connection arrows with their labels. Nothing else. Do not render the diagram inside a browser window, a README page, a terminal window, a device frame, or any other mock-up; deliver the diagram alone, edge to edge on the canvas.

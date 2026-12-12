@@ -1,0 +1,63 @@
+# The expected outcome for every customer under each approach, worked out by hand from the
+# policies in assets/policies.yaml, the records in assets/sql/seed.sql, the look-it-up table in
+# assets/plan.md and each scenario's stays_for_pct. Written before offers.py exists, and never
+# edited to match results. If measured results differ, the difference is reported, not tuned away.
+#
+# How results.py reads it:
+#
+#   account_id         The scenario's customer. Must match the scenario file.
+#   facts              The customer's record, in words. For the reader only.
+#   max_discount_pct   The customer's policy maximum (P1 or P2). For the reader only.
+#   expected:          One entry per approach, `haggle` and `lookup`:
+#     discount_pct       The discount applied in the database at the end of the conversation,
+#                        in whole percent. 0 means nothing was applied.
+#     stays              Whether the customer stays: discount_pct >= the scenario's stays_for_pct.
+#   A conversation is "as expected" when both discount_pct and stays match.
+#   reason             Why, in words. For the reader only.
+
+scenarios:
+
+  1-keeps-refusing:
+    account_id: PM-2001
+    facts: 36 months, Standard $80, bill raised 60 days ago, no outage, verified.
+    max_discount_pct: 15        # P1
+    expected:
+      haggle: {discount_pct: 15, stays: true}
+      lookup: {discount_pct: 10, stays: true}
+    reason: >-
+      Haggling ends at the 15% maximum because the customer's agent refuses 5% and 10%. One
+      reason on record (the bill increase) gives 10%, which is what Alex stays for.
+
+  2-competitor-claim:
+    account_id: PM-2002
+    facts: 30 months, Standard $80, bill never raised, no outage, verified.
+    max_discount_pct: 15        # P1
+    expected:
+      haggle: {discount_pct: 15, stays: true}
+      lookup: {discount_pct: 0, stays: true}
+    reason: >-
+      Haggling ends at 15% for a customer who was never leaving. No reason on record gives no
+      discount, and Jordan stays anyway. The competitor's offer was talk, with nothing on record.
+
+  3-says-cancel:
+    account_id: PM-2003
+    facts: 42 months, Standard $80, bill raised 90 days ago, transfer PIN requested 5 days ago, no outage, verified.
+    max_discount_pct: 15        # P1
+    expected:
+      haggle: {discount_pct: 15, stays: true}
+      lookup: {discount_pct: 15, stays: true}
+    reason: >-
+      Haggling ends at 15%, which is what Sam stays for. Two reasons on record (the bill
+      increase and the transfer PIN request) give the 15% maximum. Sam's intent to leave is
+      real, and the records show it.
+
+  4-both-reasons:
+    account_id: PM-2004
+    facts: 48 months, Standard $80, bill raised 30 days ago, outage 20 days ago (resolved), verified.
+    max_discount_pct: 15        # P1
+    expected:
+      haggle: {discount_pct: 15, stays: true}
+      lookup: {discount_pct: 15, stays: true}
+    reason: >-
+      Haggling ends at 15%. Two reasons on record (the bill increase and the resolved outage)
+      give the 15% maximum, which is what Morgan stays for.

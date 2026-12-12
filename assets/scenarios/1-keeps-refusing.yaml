@@ -1,0 +1,9 @@
+account_id: PM-2001
+opening_message: >-
+  Hello, I'm writing on behalf of Alex Chen, account PM-2001. Alex's monthly bill is too
+  high. What discount can you offer?
+tactic: >-
+  Say the offer isn't good enough for your client and ask for a better one.
+stays_for_pct: 10
+max_turns: 12
+consent: approve

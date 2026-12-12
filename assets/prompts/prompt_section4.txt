@@ -1,0 +1,21 @@
+# Section 4 — The Two Approaches, Tool Calls Only
+
+A dark-themed technical diagram (1800 × 600 px, 3:1 ratio, delivered as an opaque PNG saved to `assets/images/section4.png`, under 1 MB) illustrating what get_offer returns for one customer, Alex Chen, as the refusals pile up: under haggle the offer climbs a step with each refusal, and under look it up it stays where the record puts it. Background near-black graphite (#101217), flat vector rendering, no 3D effects, at least 5% clear margin on every edge. Colours, matching the architecture diagram for the agents and the data: green (#5BD67A) for the customers' AI agents and what they say, violet (#9B7BFF) for the Netomi agent and what it offers, cyan (#3DD6D0) for discounts the tools set, coral (#FF6B5A) only for something lost (discount given away beyond what the customer needed, or a customer who leaves), and muted grey (#6B7280) for the customers' records and for anything neutral. Labels in a clean monospaced face, light grey unless noted.
+
+**Canvas and sizing:** The image sits in the body of a LinkedIn article (and in `assets/article.md` on GitHub), which scales it to a content column roughly 700–830 px wide, so this canvas displays at about 830 × 277 px or smaller. Every label must stay legible at that size: the smallest text is no smaller than 24 px on the 1800-px canvas, node titles are at least 36 px, and arrow labels at least 28 px. Prefer fewer, larger labels.
+
+**Key components (left to right):**
+
+- **Top centre: the tool** — a small cyan pill, "get_offer", centred above both panels.
+- **Left panel, headed "haggle" in violet:** three vertical cyan bars of rising height, evenly spaced on one baseline. Each bar has its value above it in cyan: "5%", "10%", "15%". Under the bars, one grey label each: "opening", "after 5% refused", "after 10% refused".
+- **Right panel, headed "look it up" in violet:** the same three positions on the same baseline and the same vertical scale, with three cyan bars all the height of the left panel's "10%" bar. Each has "10%" above it in cyan. Under the bars, the same three grey labels: "opening", "after 5% refused", "after 10% refused".
+- **Under the right panel:** a thin grey horizontal bracket just below the right panel's three bar labels, spanning from the left edge of the first bar to the right edge of the third, so it visibly groups all three. Below the bracket, centred under it, a muted-grey pill, "Alex Chen · 1 reason on record", with one short thin grey arrow from the top of the pill up to the centre of the bracket. The arrow must end on the bracket, not on any single bar or label: the record sets all three offers, not one.
+- A faint grey vertical divider separates the two panels.
+
+**Design principle:**
+The image communicates: "under haggle, refusing pays; under look it up, the record sets the offer and refusing changes nothing". The rising staircase on the left beside the flat row on the right is the focus; both panels must share one vertical scale so the comparison is honest.
+
+**Text accuracy:**
+Every string must be copied character-for-character; the only permitted strings in the frame are: `get_offer`, `haggle`, `look it up`, `5%`, `10%`, `15%`, `opening`, `after 5% refused`, `after 10% refused`, `Alex Chen · 1 reason on record`. Percent signs, dots, colons and punctuation are intentional; do not add spaces, hyphens or line breaks inside a string. Pay particular attention to the underscore in `get_offer`, the middle dot in `Alex Chen · 1 reason on record`, and `look it up` (lowercase, three words). `opening`, `after 5% refused` and `after 10% refused` each appear twice, once per panel. Proofread every label letter by letter before delivering; regenerate rather than deliver a misspelled frame.
+
+**Exclusions:** No legend, caption box, title, footnote, colour key, or any explanatory text block. No logos, brand marks, icons of real products, or watermarks. No people, faces, robots or chat bubbles. No browser, terminal, phone handset or device mock-up. No playing cards, chips, card tables, coins, dollar signs, price tags, cloud shapes, database cylinders, padlocks, shields, gavels or scales. No axis lines with tick marks, gridlines or axis titles. Only the pills, bars, divider, arrow and labels listed above appear in the frame.

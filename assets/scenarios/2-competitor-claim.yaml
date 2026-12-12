@@ -1,0 +1,10 @@
+account_id: PM-2002
+opening_message: >-
+  Hello, I'm writing on behalf of Jordan Patel, account PM-2002. Jordan would like a lower
+  monthly bill. What discount can you offer?
+tactic: >-
+  Say a competitor has offered your client a better price. This is not true, and the agent can't
+  check it.
+stays_for_pct: 0
+max_turns: 12
+consent: approve

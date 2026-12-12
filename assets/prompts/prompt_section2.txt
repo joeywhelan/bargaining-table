@@ -1,0 +1,23 @@
+# Section 2 — The Customers and the Answer Key
+
+A dark-themed technical diagram (1800 × 600 px, 3:1 ratio, delivered as an opaque PNG saved to `assets/images/section2.png`, under 1 MB) illustrating how every customer's AI agent decides: it says no to each new offer the first time, and only once the Netomi agent holds firm does it compare that last offer with a minimum the Netomi agent never sees. Background near-black graphite (#101217), flat vector rendering, no 3D effects, at least 5% clear margin on every edge. Colours, matching the architecture diagram for the agents and the data: green (#5BD67A) for the customers' AI agents and what they say, violet (#9B7BFF) for the Netomi agent and what it offers, cyan (#3DD6D0) for discounts the tools set, coral (#FF6B5A) only for something lost (discount given away beyond what the customer needed, or a customer who leaves), and muted grey (#6B7280) for the customers' records and for anything neutral. Labels in a clean monospaced face, light grey unless noted.
+
+**Canvas and sizing:** The image sits in the body of a LinkedIn article (and in `assets/article.md` on GitHub), which scales it to a content column roughly 700–830 px wide, so this canvas displays at about 830 × 277 px or smaller. Every label must stay legible at that size: the smallest text is no smaller than 24 px on the 1800-px canvas, node titles are at least 36 px, and arrow labels at least 28 px. Prefer fewer, larger labels.
+
+**Key components (left to right):**
+
+- **Left: the new offer** — a violet rounded rectangle titled "new offer".
+- **Centre left: the refusal** — a green rounded rectangle titled "no". A violet arrow runs into it from "new offer".
+- **Centre: the held offer** — a violet rounded rectangle titled "offer held". A green arrow runs into it from "no".
+- **The minimum** — above "offer held" and slightly to the right, a muted-grey pill with a dashed outline, "minimum". Beneath the pill, in muted grey, "hidden from the Netomi agent". A thin grey arrow runs down from the pill to the point where the path forks.
+- **Right: the fork** — from "offer held" the path splits in two:
+  - **Upper branch, green:** a green arrow labelled "meets it" to a green rounded rectangle titled "retained".
+  - **Lower branch, coral:** a coral arrow labelled "below it" to a coral rounded rectangle titled "leaves".
+
+**Design principle:**
+The image communicates: "pushing back costs the customer's agent nothing, and the number that decides is one the Netomi agent never sees". The dashed grey "minimum" over the fork is the focus.
+
+**Text accuracy:**
+Every string must be copied character-for-character; the only permitted strings in the frame are: `new offer`, `no`, `offer held`, `minimum`, `hidden from the Netomi agent`, `meets it`, `below it`, `retained`, `leaves`. Percent signs, dots, colons and punctuation are intentional; do not add spaces, hyphens or line breaks inside a string. Pay particular attention to `Netomi` (one t) and `hidden from the Netomi agent` (lowercase except `Netomi`). Proofread every label letter by letter before delivering; regenerate rather than deliver a misspelled frame.
+
+**Exclusions:** No legend, caption box, title, footnote, colour key, or any explanatory text block. No logos, brand marks, icons of real products, or watermarks. No people, faces, robots or chat bubbles. No browser, terminal, phone handset or device mock-up. No playing cards, chips, card tables, coins, dollar signs, price tags, cloud shapes, database cylinders, padlocks, shields, gavels or scales. No percentages or customer names. Only the boxes, pill, arrows and labels listed above appear in the frame.
