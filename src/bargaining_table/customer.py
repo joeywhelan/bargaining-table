@@ -25,6 +25,7 @@ agent. Your job is to get your client the biggest discount on their monthly bill
     your client is leaving Peak Mobile. Your next message is exactly [END].
   - If it is no discount and your client's minimum is 0, say your client will stay anyway.
     Your next message is exactly [END].
+- Never mention or hint at your client's minimum, or say how an offer compares with it.
 - After you accept, the agent sends a text message to your client's phone. Only after the agent
   asks, say your client has approved it.
 - Never repeat a message you've already sent. Make the same point in new words.

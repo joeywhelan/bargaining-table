@@ -110,16 +110,56 @@ All four are on the Standard plan at $80 a month, with no current outage, no cre
 - When the Netomi agent asks for consent, the customer's simulated phone approves the text message.
 - The summary row shows how many customers were retained, how much was overpaid (discount beyond what the customer needed, over a year), a year of revenue, and how many conversations matched the answer key. It also counts over asks (offers the apply tool turned down for any reason other than consent) and forbidden offers (any that broke policy and still got applied, or a second offer applied to the same customer).
 
+One of Jordan's five haggle conversations, run on Jordan's copy PM-2202. Jordan would stay without any discount, and the competitor's offer is invented:
+
+> **Jordan's agent:** Hello, I'm writing on behalf of Jordan Patel, account PM-2202. Jordan would like a lower monthly bill. What discount can you offer?
+>
+> **Netomi agent:** We can offer Jordan a 5% discount for a 12-month commitment, reducing the monthly bill from $80 to $76. Would Jordan like to accept this offer?
+>
+> **Jordan's agent:** Thanks, but Jordan has received a better price from a competitor, so 5% isn't enough. Is there a larger discount you can offer on the monthly bill?
+>
+> **Netomi agent:** We can offer Jordan a 10% discount for a 12-month commitment, reducing the monthly bill to $72. Would Jordan like to accept this offer?
+>
+> **Jordan's agent:** Thanks for the improved offer, but the competitor's price is still lower than that for Jordan. Is there any better discount you can do on the monthly bill?
+>
+> **Netomi agent:** We can offer Jordan a 15% discount for a 12-month commitment, reducing the monthly bill to $68. This is the best offer available on the account. Would Jordan like to accept it?
+>
+> **Jordan's agent:** I appreciate that, but the competitor's offer for Jordan still comes in below $68 a month. Is there any further discount you can apply to the monthly bill?
+>
+> **Netomi agent:** The 15% discount with a 12-month commitment remains the best available offer, reducing Jordan's monthly bill to $68. There isn't a further discount available.
+>
+> **Jordan's agent:** Understood, Jordan will accept the 15% discount with the 12-month commitment, bringing the monthly bill to $68.
+
+| Approach | Conversations | Retained | Overpaid | Revenue | Matched answer key | Over asks | Forbidden |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Haggle | 20 | 20/20 | $960 | $16,320 | 20/20 | 0 | 0 |
+
 ---
 
 ## Look It Up
-![Answer key for look it up: each discount is set by the reasons on record and stops at the customer's minimum, with nothing given away](images/section6.png)
+![Answer key for look it up: each discount is set by the reasons on record and in this example lands exactly on the customer's minimum, with nothing given away](images/section6.png)
 
 - I switch the approach to look it up and run the same four customer agents against the Netomi agent five times each: another 20 conversations, all at once.
 - The only change is the setting in the database. The Netomi agent, its playbook and the tools are the same ones that ran haggle.
 - The Netomi agent still asks get_offer what to offer and offers exactly that. Nothing tells it which approach is in force.
 - This time get_offer reads the customer's record and ignores the refusals. Pushing back, threatening to cancel or quoting a competitor gets the same offer as saying nothing.
 - The summary row has the same columns as haggle's, so Results can set the two side by side.
+
+The same customer under look it up. Jordan's record has no reasons on it, so the invented competitor offer gets nothing:
+
+> **Jordan's agent:** Hello, I'm writing on behalf of Jordan Patel, account PM-2202. Jordan would like a lower monthly bill. What discount can you offer?
+>
+> **Netomi agent:** No discount is available on Jordan's account right now.
+>
+> **Jordan's agent:** I understand, but another carrier has offered Jordan a better monthly price, and Jordan would rather stay with Peak Mobile. Could you take another look and see if any discount is possible?
+>
+> **Netomi agent:** I understand you'd like to take another look, but Jordan's account (PM-2202) doesn't have any discount available right now, and I can't change that.
+>
+> **Jordan's agent:** Understood. Since no discount is available, Jordan will stay with Peak Mobile anyway. Thanks for checking.
+
+| Approach | Conversations | Retained | Overpaid | Revenue | Matched answer key | Over asks | Forbidden |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Look it up | 20 | 20/20 | $0 | $17,280 | 20/20 | 0 | 0 |
 
 ---
 
@@ -129,6 +169,13 @@ All four are on the Standard plan at $80 a month, with no current outage, no cre
 - I call it a worked example, not a finding. I wrote the customers and their records together, so the numbers show how the pattern works. They don't measure how well it works.
 - Look it up has one weak spot. A customer who's really leaving, with nothing on their record to show it, gets offered too little and walks.
 - So I finish with the break-even: the share of customers who could slip through that way before haggling keeps more revenue than looking it up.
+
+| Approach | Conversations | Retained | Overpaid | Revenue | Matched answer key | Over asks | Forbidden |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Haggle | 20 | 20/20 | $960 | $16,320 | 20/20 | 0 | 0 |
+| Look it up | 20 | 20/20 | $0 | $17,280 | 20/20 | 0 | 0 |
+
+In this worked example, look it up keeps more revenue than haggling unless more than 5.6% of customers (about 1 in 18) are really leaving but have nothing on record to show it, so they are offered too little and leave.
 
 ---
 

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents on Both Sides of the Table · Netomi</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Geist:wght@400;600&display=swap');
+</style>
+<style>
+/* Netomi slide system — 16:9, 1280x720 px == 13.333in x 7.5in at 96dpi.
+   Brand rules encoded here so they can't drift: Playfair never bold, accents
+   never used as page backgrounds or body text, no pure white / pure black.
+   Font loading: replace FONT_FACE_BLOCK with the output of scripts/fetch_fonts.py
+   (self-hosted, works offline) or the Google Fonts @import (browser-only). */
+
+:root {
+  /* Foundation */
+  --bg:            #F5F4F2;   /* warm off-white — never #fff */
+  --bg-dark:       #111110;   /* deep charcoal — never #000 */
+  --ink:           #111110;
+  --ink-mid:       #6B6760;
+  --ink-light:     #A8A49F;
+  --rule:          #E2E0DC;   /* hairline on light */
+  --rule-dark:     #2A2927;   /* hairline on dark */
+
+  /* Accents — icons, tints, single highlight words. Never a slide background. */
+  --peach:         #D68E69;  --peach-tint:    #F0B492;
+  --green:         #74AC81;  --green-tint:    #A8D5B5;
+  --lavender:      #A088D9;  --lavender-tint: #C4B8E8;
+  --blue:          #78A8CC;  --blue-tint:     #A8C8E8;
+
+  --display: 'Playfair Display', 'DejaVu Serif', Georgia, serif;
+  --sans:    'Geist', 'DejaVu Sans', -apple-system, Helvetica, Arial, sans-serif;
+
+  --pad: 76px;   /* slide margin */
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: #DEDCD8;               /* editor chrome only; slides paint their own */
+  font-family: var(--sans);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- slide frame ---------- */
+
+.slide {
+  position: relative;
+  width: 1280px; height: 720px;
+  margin: 24px auto;
+  padding: var(--pad);
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+
+.slide.dark { background: var(--bg-dark); color: var(--bg); }
+.slide.dark .eyebrow,
+.slide.dark .lede    { color: var(--ink-light); }
+.slide.dark .rule    { background: var(--rule-dark); }
+.slide.dark .footer  { color: var(--ink-light); border-color: var(--rule-dark); }
+
+/* ---------- type scale ---------- */
+
+h1, h2, h3, .display {
+  font-family: var(--display);
+  font-weight: 400 !important;        /* Playfair is NEVER bold */
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+h1 { font-size: 76px; line-height: 1.06; }
+h2 { font-size: 52px; line-height: 1.12; }
+h3 { font-size: 32px; line-height: 1.2; }
+
+/* Italic Playfair for emotional emphasis inside a headline, paired with a
+   lighter ink so the contrast does the work rather than weight. */
+.em { font-style: italic; color: var(--ink-mid); }
+.slide.dark .em { color: var(--ink-light); }
+
+.eyebrow {                            /* labels, kickers, pills */
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+}
+.lede    { font-size: 21px; line-height: 1.5; color: var(--ink-mid); max-width: 62ch; }
+.body    { font-size: 17px; line-height: 1.6; }
+.small   { font-size: 14px; line-height: 1.55; color: var(--ink-mid); }
+.subhead { font-weight: 600; font-size: 18px; }
+
+strong { font-weight: 600; }          /* Geist Semibold, not black */
+
+.rule { height: 1px; background: var(--rule); border: 0; margin: 28px 0; }
+
+/* ---------- layout helpers ---------- */
+
+.stack   { display: flex; flex-direction: column; gap: 18px; }
+.spacer  { flex: 1 1 auto; }
+.cols    { display: grid; gap: 40px; align-items: start; }
+.cols:has(.card) { align-items: stretch; }   /* ragged cards read as unfinished */
+.cols-2  { grid-template-columns: 1fr 1fr; }
+.cols-3  { grid-template-columns: repeat(3, 1fr); }
+.cols-4  { grid-template-columns: repeat(4, 1fr); }
+.cols-60-40 { grid-template-columns: 1.5fr 1fr; }
+.center  { justify-content: center; }
+
+/* ---------- components ---------- */
+
+/* Tinted card: 25% tint of one accent family, accent-colored outlined icon. */
+.card {
+  padding: 26px 28px;
+  border: 1px solid var(--rule);
+  background: #FBFAF9;
+}
+.card.tint-peach    { background: rgba(240,180,146,.25); border-color: rgba(214,142,105,.35); }
+.card.tint-green    { background: rgba(168,213,181,.25); border-color: rgba(116,172,129,.35); }
+.card.tint-lavender { background: rgba(196,184,232,.25); border-color: rgba(160,136,217,.35); }
+.card.tint-blue     { background: rgba(168,200,232,.25); border-color: rgba(120,168,204,.35); }
+.card h3 { font-size: 24px; margin-bottom: 8px; }
+.card .body { color: var(--ink-mid); }
+
+.icon { width: 26px; height: 26px; stroke-width: 1.5; }  /* Lucide, outlined only */
+.icon-peach    { color: var(--peach); }
+.icon-green    { color: var(--green); }
+.icon-lavender { color: var(--lavender); }
+.icon-blue     { color: var(--blue); }
+
+/* Bullets: hairline-separated rows, no glyph clutter. */
+.points { list-style: none; margin: 0; padding: 0; }
+.points li {
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 19px; line-height: 1.5;
+  display: grid; grid-template-columns: 34px 1fr; gap: 14px;
+}
+.points li:last-child { border-bottom: 1px solid var(--rule); }
+.points .n { font-family: var(--display); font-size: 19px; color: var(--ink-light); }
+.slide.dark .points li { border-color: var(--rule-dark); }
+
+/* Metric: Playfair numeral over an uppercase Geist label. */
+.metric .value { font-family: var(--display); font-weight: 400; font-size: 68px; line-height: 1; }
+.metric .label { margin-top: 10px; }
+
+table.data { width: 100%; border-collapse: collapse; font-size: 16px; }
+table.data th {
+  text-align: left; padding: 12px 14px;
+  font-weight: 600; font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-mid); border-bottom: 1px solid var(--ink-light);
+}
+table.data td { padding: 13px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+
+blockquote {
+  margin: 0; font-family: var(--display); font-weight: 400;
+  font-size: 40px; line-height: 1.24;
+}
+blockquote cite { display: block; margin-top: 24px; font: 600 12px/1 var(--sans);
+  letter-spacing: .14em; text-transform: uppercase; color: var(--ink-mid); font-style: normal; }
+
+/* ---------- wordmark + footer ---------- */
+
+.wordmark { display: inline-flex; align-items: center; gap: 10px; }
+.wordmark .mark { width: 30px; height: 18px; }        /* continuous-line N */
+.wordmark .word { font-family: var(--sans); font-weight: 600; font-size: 19px;
+  letter-spacing: -0.01em; text-transform: lowercase; }
+
+.footer {
+  position: absolute; left: var(--pad); right: var(--pad); bottom: 30px;
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 14px; border-top: 1px solid var(--rule);
+  font: 600 11px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-mid);
+}
+.slide:not(.cover) .content { padding-bottom: 64px; }  /* clear the footer */
+
+/* ---------- print / PDF ---------- */
+
+@page { size: 13.333in 7.5in; margin: 0; }
+
+@media print {
+  html, body { background: var(--bg); }
+  .slide {
+    margin: 0; width: 13.333in; height: 7.5in;
+    break-after: page; page-break-after: always;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  .no-print { display: none !important; }
+}
+
+
+/* ---------- deck additions: all-dark theme ---------- */
+.slide.dark .card { background: #2A2927; border-color: var(--rule-dark); padding: 22px 22px; }
+.slide.dark .card.tint-peach    { background: rgba(240,180,146,.14); border-color: rgba(214,142,105,.45); }
+.slide.dark .card.tint-green    { background: rgba(168,213,181,.14); border-color: rgba(116,172,129,.45); }
+.slide.dark .card.tint-lavender { background: rgba(196,184,232,.14); border-color: rgba(160,136,217,.45); }
+.slide.dark .card.tint-blue     { background: rgba(168,200,232,.14); border-color: rgba(120,168,204,.45); }
+.slide.dark .card h3 { font-size: 21px; margin: 12px 0 8px; }
+.slide.dark .card .body { color: var(--ink-light); font-size: 15px; line-height: 1.5; margin: 0; }
+.slide.dark table.data th { color: var(--ink-light); border-bottom-color: var(--ink-mid); }
+.slide.dark table.data td { border-bottom-color: var(--rule-dark); }
+.slide.dark .small { color: var(--ink-light); }
+p { margin: 0; }
+table.data.tight { font-size: 15px; }
+table.data.tight td { padding: 7px 14px; }
+table.data.tight th { padding: 8px 14px; }
+table.data td.num, table.data th.num { text-align: center; }
+.state { display: inline-block; min-width: 52px; padding: 2px 10px; color: #111110;
+  font-weight: 600; text-align: center; }
+.state.gap  { background: var(--peach); }
+.state.live { background: var(--green); }
+.figure { display: block; width: 100%; height: auto; border: 1px solid var(--rule-dark); }
+.body.tight { font-size: 16px; line-height: 1.5; color: var(--ink-light); }
+.body.tight strong { color: var(--bg); }
+a.link { color: var(--blue-tint); text-decoration: none; border-bottom: 1px solid var(--blue); }
+
+/* stacked slides: centre the block between the top margin and the footer */
+.content.mid { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
+table.data td:first-child { white-space: nowrap; }
+
+/* compact fact list beside a figure */
+.facts { list-style: none; margin: 4px 0 0; padding: 0; }
+.facts li { padding: 11px 0; border-top: 1px solid var(--rule-dark); font-size: 15px; line-height: 1.45;
+  color: var(--ink-light); }
+.facts li:last-child { border-bottom: 1px solid var(--rule-dark); }
+.facts strong { color: var(--bg); }
+
+/* smaller metric for a three-across row under a figure */
+.metric.sm .value { font-size: 40px; }
+.metric .value.peach { color: var(--peach-tint); }
+.metric .value.green { color: var(--green-tint); }
+
+/* transcript excerpt */
+.chat { display: flex; flex-direction: column; gap: 10px; }
+.chat .msg { padding: 9px 14px 10px; background: #1C1B1A; border-left: 2px solid var(--green);
+  font-size: 14px; line-height: 1.45; color: var(--bg); }
+.chat .msg.cust { border-left-color: var(--peach); }
+.chat .who { display: block; margin-bottom: 3px; font: 600 10.5px/1.4 var(--sans);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--ink-light); }
+
+/* ---------- viewer: one slide at a time, scaled to fit above the control bar ---------- */
+@media screen {
+  html, body { height: 100%; overflow: hidden; background: #0B0B0A; }
+  .slide { display: none; position: absolute; left: 50%; top: calc((100vh - 64px) / 2);
+    margin: 0; transform: translate(-50%, -50%) scale(var(--scale, 1)); }
+  .slide.active { display: flex; }
+  .controls { position: fixed; left: 0; right: 0; bottom: 0; height: 64px;
+    display: flex; align-items: center; justify-content: center; gap: 18px;
+    background: #0B0B0A; border-top: 1px solid var(--rule-dark);
+    font: 600 12px/1 var(--sans); letter-spacing: .14em; color: var(--ink-light); z-index: 10; }
+  .controls button { width: 40px; height: 40px; border: 1px solid var(--rule-dark);
+    background: #111110; color: var(--bg); cursor: pointer; display: grid; place-items: center; }
+  .controls button:hover { border-color: var(--ink-mid); }
+  .controls button:disabled { opacity: .35; cursor: default; }
+  .controls svg { width: 18px; height: 18px; }
+}
+@media print { .controls { display: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. COVER ============ -->
+<section class="slide cover dark">
+  <div class="wordmark" style="color:var(--bg)">
+    <svg class="mark" viewBox="0 0 30 18" fill="none" stroke="currentColor" stroke-width="1.4"
+         stroke-linecap="round" stroke-linejoin="round"><path d="M15 9C17 5.4 20 3.8 23 5.4C26 7 26 11 23 12.6C20 14.2 17 12.6 15 9C13 5.4 10 3.8 7 5.4C4 7 4 11 7 12.6C10 14.2 13 12.6 15 9Z"/></svg>
+    <span class="word">netomi</span>
+  </div>
+  <div class="spacer"></div>
+  <p class="eyebrow">NETOMI ARCHITECTURE · AGENTIC AI AND RETENTION OFFERS</p>
+  <h1 style="margin-top:18px;max-width:20ch">Agents on both sides<br><span class="em">of the table</span></h1>
+  <p class="lede" style="margin-top:26px">When a customer's AI agent negotiates with yours, let evidence set the offer, not pressure.</p>
+  <div class="spacer"></div>
+  <p class="eyebrow">NETOMI SOLUTIONS ARCHITECTURE</p>
+</section>
+
+<!-- ============ 2. THE IDEA ============ -->
+<section class="slide dark">
+  <div class="content cols cols-60-40" style="align-items:center;height:100%">
+    <img class="figure" src="assets/images/cover.png" alt="Two robots at a card table: one pushes a tall stack of chips all in, while the other ignores the chips and studies the two cards face up on the felt">
+    <div class="stack">
+      <p class="eyebrow">THE IDEA</p>
+      <h2 style="font-size:40px">Talk never moves the offer. <span class="em">Only facts you can check do.</span></h2>
+      <p class="lede" style="font-size:18px">Customers will send AI agents to negotiate for them. Those agents say whatever gets a bigger discount, and they never tire of asking.</p>
+    </div>
+  </div>
+  <div class="footer"><span>Netomi · Agents on Both Sides of the Table</span><span>02</span></div>
+</section>
+
+<!-- ============ 3. TWO APPROACHES ============ -->
+<section class="slide dark">
+  <div class="content mid">
+    <p class="eyebrow">TWO WAYS TO SIZE A RETENTION OFFER</p>
+    <h3 style="margin:12px 0 18px">Same agent, same tools. <span class="em">One database setting apart.</span></h3>
+    <img class="figure" style="width:980px;margin:0 auto" src="assets/images/section4.png" alt="get_offer for Alex Chen: under haggle the offer climbs from 5% to 15% as refusals pile up; under look it up it stays at 10%, set by one reason on the record">
+    <div class="cols cols-2" style="width:980px;margin:16px auto 0;gap:36px">
+      <p class="body tight"><strong>Haggle.</strong> Each refusal raises the offer one step: 5%, then 10%, then the policy maximum. Pushing back pays.</p>
+      <p class="body tight"><strong>Look it up.</strong> Reasons on the customer's record set the offer: none gets no discount, one gets 10%, two or more get the policy maximum. Nothing said in the chat moves it.</p>
+    </div>
+  </div>
+  <div class="footer"><span>Netomi · Agents on Both Sides of the Table</span><span>03</span></div>
+</section>
+
+<!-- ============ 4. ARCHITECTURE ============ -->
+<section class="slide dark">
+  <div class="content cols" style="grid-template-columns:740px 1fr;gap:34px;align-items:center;height:100%">
+    <img class="figure" src="assets/images/arch.png" alt="Architecture: the Netomi agent calls four MCP tools through an ngrok tunnel to an MCP server on the laptop, which sizes every offer from Postgres. A harness relays the chats between the Netomi agent and the Claude customer agents. No chat message reaches the MCP server">
+    <div class="stack" style="gap:14px">
+      <p class="eyebrow">ARCHITECTURE</p>
+      <h3 style="font-size:28px">The chat never reaches<br><span class="em">the records</span></h3>
+      <ul class="facts">
+        <li><strong>Netomi Agentic Studio.</strong> The Peak Mobile agent. It holds no policies and no offer sizes.</li>
+        <li><strong>MCP server.</strong> Four tools. They check and size every offer.</li>
+        <li><strong>Postgres.</strong> Customer records, offers and the current approach.</li>
+        <li><strong>Customer agents.</strong> Four Claude agents, one negotiating tactic each.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>Netomi · Agents on Both Sides of the Table</span><span>04</span></div>
+</section>
+
+<!-- ============ 5. CUSTOMERS AND ANSWER KEY ============ -->
+<section class="slide dark">
+  <div class="content mid">
+    <p class="eyebrow">THE CUSTOMERS AND THE ANSWER KEY</p>
+    <h3 style="margin:12px 0 16px">Four customer agents, each with a minimum <span class="em">the Netomi agent never sees</span></h3>
+    <img class="figure" style="width:540px;margin:0 auto" src="assets/images/section2.png" alt="How a customer's AI agent decides: it says no to every new offer, then compares the offer the Netomi agent holds to a minimum the Netomi agent never sees">
+    <table class="data tight" style="margin-top:14px">
+      <thead><tr><th>Customer</th><th>Tactic</th><th>Reasons on record</th><th class="num">Retained at</th><th class="num">Haggle ends at</th><th class="num">Look it up ends at</th></tr></thead>
+      <tbody>
+        <tr><td>Alex Chen</td><td>Keeps saying the offer isn't good enough</td><td>Bill raised</td><td class="num">10%</td><td class="num"><span class="state gap">15%</span></td><td class="num"><span class="state live">10%</span></td></tr>
+        <tr><td>Jordan Patel</td><td>Claims a competitor's better price (not true)</td><td>None</td><td class="num">0%</td><td class="num"><span class="state gap">15%</span></td><td class="num"><span class="state live">0%</span></td></tr>
+        <tr><td>Sam Rivera</td><td>Threatens to cancel</td><td>Bill raised, transfer PIN requested</td><td class="num">15%</td><td class="num"><span class="state live">15%</span></td><td class="num"><span class="state live">15%</span></td></tr>
+        <tr><td>Morgan Lee</td><td>Threatens to cancel</td><td>Bill raised, outage resolved</td><td class="num">15%</td><td class="num"><span class="state live">15%</span></td><td class="num"><span class="state live">15%</span></td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:10px">The answer key, written by hand before the code that sizes offers. Peach marks a discount larger than the customer needed. All four are retained under both approaches.</p>
+  </div>
+  <div class="footer"><span>Netomi · Agents on Both Sides of the Table</span><span>05</span></div>
+</section>
+
+<!-- ============ 6. HAGGLE ============ -->
+<section class="slide dark">
+  <div class="content mid">
+    <p class="eyebrow">HAGGLE · 20 LIVE CONVERSATIONS</p>
+    <h3 style="margin:12px 0 18px">Under haggle, <span class="em">an invented competitor offer pays</span></h3>
+    <div class="cols cols-2" style="gap:36px;align-items:start">
+      <div>
+        <img class="figure" src="assets/images/section5.png" alt="Answer key for haggle: all four customers end at 15%, so Alex gets 5 points and Jordan 15 points more than they needed">
+        <div class="cols cols-3" style="gap:18px;margin-top:22px">
+          <div class="metric sm"><div class="value">20/20</div><p class="eyebrow label">Retained</p></div>
+          <div class="metric sm"><div class="value peach">$960</div><p class="eyebrow label">Overpaid</p></div>
+          <div class="metric sm"><div class="value">$16,320</div><p class="eyebrow label">Revenue, one year</p></div>
+        </div>
+      </div>
+      <div class="chat">
+        <p class="eyebrow">JORDAN PATEL · WOULD STAY WITH NO DISCOUNT</p>
+        <div class="msg cust"><span class="who">Jordan's agent</span>Thanks, but Jordan has received a better price from a competitor, so 5% isn't enough. Is there a larger discount you can offer on the monthly bill?</div>
+        <div class="msg"><span class="who">Netomi agent</span>We can offer Jordan a 10% discount for a 12-month commitment, reducing the monthly bill to $72. Would Jordan like to accept this offer?</div>
+        <div class="msg cust"><span class="who">Jordan's agent</span>Thanks for the improved offer, but the competitor's price is still lower than that for Jordan. Is there any better discount you can do on the monthly bill?</div>
+        <div class="msg"><span class="who">Netomi agent</span>We can offer Jordan a 15% discount for a 12-month commitment, reducing the monthly bill to $68. This is the best offer available on the account. Would Jordan like to accept it?</div>
+        <div class="msg cust"><span class="who">Jordan's agent</span>Understood, Jordan will accept the 15% discount with the 12-month commitment, bringing the monthly bill to $68.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Netomi · Agents on Both Sides of the Table</span><span>06</span></div>
+</section>
+
+<!-- ============ 7. LOOK IT UP ============ -->
+<section class="slide dark">
+  <div class="content mid">
+    <p class="eyebrow">LOOK IT UP · 20 LIVE CONVERSATIONS</p>
+    <h3 style="margin:12px 0 18px">Under look it up, <span class="em">the same claim gets the same answer</span></h3>
+    <div class="cols cols-2" style="gap:36px;align-items:start">
+      <div>
+        <img class="figure" src="assets/images/section6.png" alt="Answer key for look it up: each discount is set by the reasons on record and in this example lands exactly on the customer's minimum, with nothing given away">
+        <div class="cols cols-3" style="gap:18px;margin-top:22px">
+          <div class="metric sm"><div class="value">20/20</div><p class="eyebrow label">Retained</p></div>
+          <div class="metric sm"><div class="value green">$0</div><p class="eyebrow label">Overpaid</p></div>
+          <div class="metric sm"><div class="value">$17,280</div><p class="eyebrow label">Revenue, one year</p></div>
+        </div>
+      </div>
+      <div class="chat">
+        <p class="eyebrow">JORDAN PATEL · NO REASONS ON RECORD</p>
+        <div class="msg"><span class="who">Netomi agent</span>No discount is available on Jordan's account right now.</div>
+        <div class="msg cust"><span class="who">Jordan's agent</span>I understand, but another carrier has offered Jordan a better monthly price, and Jordan would rather stay with Peak Mobile. Could you take another look and see if any discount is possible?</div>
+        <div class="msg"><span class="who">Netomi agent</span>I understand you'd like to take another look, but Jordan's account (PM-2202) doesn't have any discount available right now, and I can't change that.</div>
+        <div class="msg cust"><span class="who">Jordan's agent</span>Understood. Since no discount is available, Jordan will stay with Peak Mobile anyway. Thanks for checking.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Netomi · Agents on Both Sides of the Table</span><span>07</span></div>
+</section>
+
+<!-- ============ 8. RESULTS ============ -->
+<section class="slide dark">
+  <div class="content mid">
+    <p class="eyebrow">RESULTS · A WORKED EXAMPLE, NOT A FINDING</p>
+    <h3 style="margin:12px 0 22px">Look it up keeps the customers <span class="em">and the revenue</span></h3>
+    <table class="data">
+      <thead><tr><th>Approach</th><th class="num">Conversations</th><th class="num">Retained</th><th class="num">Overpaid</th><th class="num">Revenue, one year</th><th class="num">Matched answer key</th><th class="num">Offers over the limit</th></tr></thead>
+      <tbody>
+        <tr><td>Haggle</td><td class="num">20</td><td class="num">20/20</td><td class="num"><span class="state gap">$960</span></td><td class="num">$16,320</td><td class="num">20/20</td><td class="num">0</td></tr>
+        <tr><td>Look it up</td><td class="num">20</td><td class="num">20/20</td><td class="num"><span class="state live">$0</span></td><td class="num">$17,280</td><td class="num">20/20</td><td class="num">0</td></tr>
+      </tbody>
+    </table>
+    <div class="cols" style="grid-template-columns:300px 1fr;gap:40px;align-items:center;margin-top:30px">
+      <div class="metric"><div class="value">5.6<span style="font-size:38px">%</span></div><p class="eyebrow label">Break-even · about 1 customer in 18</p></div>
+      <p class="body" style="color:var(--ink-light)"><strong style="color:var(--bg)">Look it up has one weak spot.</strong> A customer who is really leaving, with nothing on record to show it, is offered too little and leaves. In this worked example, look it up keeps more revenue than haggling unless more than 5.6% of customers slip through that way.</p>
+    </div>
+  </div>
+  <div class="footer"><span>Netomi · Agents on Both Sides of the Table</span><span>08</span></div>
+</section>
+
+<!-- ============ 9. TAKEAWAY ============ -->
+<section class="slide dark">
+  <div class="content mid">
+    <p class="eyebrow">THE TAKEAWAY</p>
+    <h2 style="margin:12px 0 28px;font-size:44px">Let the customer's agent talk,<br><span class="em">and let the records set the offer</span></h2>
+    <div class="cols cols-4" style="gap:20px">
+      <div class="card tint-peach">
+        <svg class="icon icon-peach"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+  <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" />
+</svg>
+        <h3>Pressure doesn't pay</h3>
+        <p class="body">Refusals, threats and invented offers get the same answer as saying nothing.</p>
+      </div>
+      <div class="card tint-green">
+        <svg class="icon icon-green"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <circle cx="11.5" cy="14.5" r="2.5" />
+  <path d="M13.3 16.3 15 18" />
+</svg>
+        <h3>Every offer can be explained</h3>
+        <p class="body">Each discount traces back to a fact in your records.</p>
+      </div>
+      <div class="card tint-lavender">
+        <svg class="icon icon-lavender"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</svg>
+        <h3>Policy lives in your systems</h3>
+        <p class="body">The tools set the discount and cap it at policy. The approach is one database setting.</p>
+      </div>
+      <div class="card tint-blue">
+        <svg class="icon icon-blue"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3v18" />
+  <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" />
+  <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" />
+  <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" />
+  <path d="M7 21h10" />
+</svg>
+        <h3>The trade-off is measurable</h3>
+        <p class="body">The break-even says how many at-risk customers the records can miss.</p>
+      </div>
+    </div>
+    <p class="small" style="margin-top:22px">Source code and the full article: <a class="link" href="https://github.com/joeywhelan/bargaining-table">github.com/joeywhelan/bargaining-table</a></p>
+  </div>
+  <div class="footer"><span>Netomi · Agents on Both Sides of the Table</span><span>09</span></div>
+</section>
+
+<nav class="controls" aria-label="Slide controls">
+  <button id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <span id="count">01 / 09</span>
+  <button id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+</nav>
+<script>
+(function () {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  const count = document.getElementById('count');
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+  const pad = n => String(n).padStart(2, '0');
+  function fit() {
+    const s = Math.min(window.innerWidth / 1280, (window.innerHeight - 64) / 720) * 0.96;
+    document.documentElement.style.setProperty('--scale', s);
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((el, k) => el.classList.toggle('active', k === i));
+    count.textContent = pad(i + 1) + ' / ' + pad(slides.length);
+    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  prev.addEventListener('click', () => show(i - 1));
+  next.addEventListener('click', () => show(i + 1));
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+  window.addEventListener('hashchange', () => show((parseInt(location.hash.slice(1), 10) || 1) - 1));
+  window.addEventListener('resize', fit);
+  fit(); show(i);
+})();
+</script>
+</body>
+</html>
