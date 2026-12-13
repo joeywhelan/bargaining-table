@@ -7,7 +7,7 @@
 
 ## What This Article Covers
 
-This article is a continuation of my previous article, [Policy Courtroom](https://github.com/joeywhelan/policy-courtroom). In that article, I discussed different strategies for using a Netomi agent to enforce policy compliance. Its goal was to block non-compliant transactions.
+This article is a continuation of my previous article, [Policy Courtroom](https://www.linkedin.com/pulse/reasoning-agent-authority-tools-joey-whelan-nbinc/). In that article, I discussed different strategies for using a Netomi agent to enforce policy compliance. Its goal was to block non-compliant transactions.
 
 This article pushes this to the next level: maximizing the profitability of transactions. Policy compliance is a given. The question here is how big a retention offer should be when the customer is represented by an AI agent of its own, one that will say whatever gets it a bigger discount.
 
